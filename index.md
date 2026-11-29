@@ -70,4 +70,21 @@ I build AI-driven solutions that simplify complex problems and make technology m
   </a>
 </div>
 
+
+<div class="artifact-card">
+  <h3>🧠 Inside a Neural Network</h3>
+  <p>
+    An interactive visual exploration of neural network
+    architecture and its six fundamental components:
+    layers, neurons, weights, activation functions,
+    loss functions, and optimization algorithms.
+    Includes network architecture diagrams, an interactive
+    neuron calculator, activation function visualizations,
+    TensorFlow Playground experiments, real-world
+    applications, and a personal learning reflection.
+  </p>
+  <a href="artifact/artifact8" class="artifact-btn">
+    Explore Neural Networks
+  </a>
+</div>
 </div>
