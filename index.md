@@ -87,4 +87,19 @@ I build AI-driven solutions that simplify complex problems and make technology m
     Explore Neural Networks
   </a>
 </div>
+
+
+<div class="artifact-card">
+  <h3>🛡️ AI Infrastructure for Fraud Detection</h3>
+  <p>
+    A visual exploration of AI infrastructure for fraud
+    detection, covering system architecture, model training,
+    operational costs, data security, and responsible
+    deployment with human oversight.
+  </p>
+  <a href="artifact/artifact9" class="artifact-btn">
+    Explore AI Infrastructure
+  </a>
+</div>
+
 </div>
