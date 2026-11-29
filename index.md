@@ -102,4 +102,19 @@ I build AI-driven solutions that simplify complex problems and make technology m
   </a>
 </div>
 
+
+<div class="artifact-card">
+  <h3>🔍 Explainable AI: From Black Box to Trustworthy AI</h3>
+  <p>
+    A visual framework exploring AI transparency,
+    explainability challenges, industry solutions,
+    model validation, and performance metrics.
+    Highlights responsible AI practices across GPT,
+    Claude, Gemini, and Llama.
+  </p>
+  <a href="artifact/artifact10" class="artifact-btn">
+    Explore Explainable AI
+  </a>
+</div>
+
 </div>
