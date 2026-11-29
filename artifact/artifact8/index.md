@@ -5,6 +5,55 @@ title: Inside a Neural Network
 
 <style>
 .nn {font-family:system-ui,sans-serif; color:#e2e8f0;background:#101827;padding:clamp(14px,3vw,32px);border-radius:16px;line-height:1.65}.nn h1,.nn h2,.nn h3{color:#f8fafc}.nn h2{border-bottom:1px solid #334155;padding-bottom:8px;margin-top:32px}.nn a{color:#7dd3fc}.nn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.nn-card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px}.nn-card h3{color:#7dd3fc;margin-top:0}.nn svg{width:100%;height:auto}.nn table{width:100%;color:#e2e8f0;display:table}.nn th,.nn td{background:#1e293b;border:1px solid #475569;padding:9px}.nn input{width:100%;accent-color:#38bdf8}.nn select{padding:8px;border-radius:6px}.nn small{color:#a5b4fc}.nn .metric{font-size:1.8rem;color:#67e8f9;font-weight:bold}.nn .hero{background:linear-gradient(120deg,#172554,#312e81);padding:24px;border-radius:12px}.nn .formula{font-family:monospace;color:#a5f3fc;overflow-wrap:anywhere}.nn .tag{color:#a5b4fc;font-size:.85rem;letter-spacing:1px}
+  /* Fix interactive control readability */
+.nn input[type="number"],
+.nn input[type="text"],
+.nn textarea,
+.nn select {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #64748b !important;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 16px;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+.nn input::placeholder,
+.nn textarea::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1;
+}
+
+.nn textarea {
+  width: 100%;
+  min-height: 160px;
+  font-family: monospace;
+  line-height: 1.6;
+}
+
+.nn button {
+  background-color: #0369a1 !important;
+  color: #ffffff !important;
+  border: 1px solid #38bdf8;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nn button:hover {
+  background-color: #075985 !important;
+}
+
+.nn input:focus,
+.nn textarea:focus,
+.nn select:focus,
+.nn button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
 </style>
 
 <div class="nn" markdown="0">
