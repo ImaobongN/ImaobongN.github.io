@@ -1,0 +1,38 @@
+name: Nigeria H-1B tracker news
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # GitHub's minimum is every 5 minutes, and runs are often delayed
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nigeria-h1b-news
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      - name: Check out data branch
+        run: |
+          git clone --depth 1 --branch news-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data \
+            || (mkdir data && cd data && git init -b news-data && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch feeds
+        env:
+          FEED_OUT: data/feed.json
+        run: python -I site/.github/scripts/fetch_news.py
+      - name: Push if changed
+        working-directory: data
+        run: |
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git add feed.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Update news feed"
+          git push origin news-data
