@@ -117,4 +117,18 @@ I build AI-driven solutions that simplify complex problems and make technology m
   </a>
 </div>
 
+<div class="artifact-card">
+  <h3>⚖️ Choosing the Right Pre-Trained Model</h3>
+  <p>
+    A color-coded decision matrix comparing 10 pre-trained
+    models across NLP/generative AI, computer vision and
+    tabular data on size, accuracy, speed and explainability.
+    Includes sourced benchmark figures, live priority sliders
+    and a "pick the model" scenario game.
+  </p>
+  <a href="artifact/artifact11" class="artifact-btn">
+    Explore the Decision Matrix
+  </a>
+</div>
+
 </div>
