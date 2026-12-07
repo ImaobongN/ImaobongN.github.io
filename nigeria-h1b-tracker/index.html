@@ -145,8 +145,8 @@ section.open .kid,footer.open .kid{animation:up .6s cubic-bezier(.2,.7,.2,1) bot
 <div class="cols3">
 <div class="panel">
 <h3 style="font-size:20px">Abuja embassy</h3>
-<p style="margin:8px 0"><span class="tag t-red">Routine visas suspended</span></p>
-<ul class="watch">
+<p style="margin:8px 0" id="abTag"><span class="tag t-red">Routine visas suspended</span></p>
+<ul class="watch" id="abList">
 <li><b>1 Aug 2026</b><span>Routine visa processing moved to Lagos (<a href="https://nairametrics.com/2026/07/31/u-s-ends-routine-visa-processing-in-abuja-from-august-1/">Nairametrics</a>)</span></li>
 <li><b>18 Aug 2026</b><span>Routine nonimmigrant services suspended, no timeline (<a href="https://www.legit.ng/world/us/1732134-us-embassy-abuja-announces-visa-applicants-appointment-dates-changed/">Legit.ng</a>)</span></li>
 <li><b>21 Sep 2026</b><span>Embassy told applicants to recheck appointment dates after "realignment" (<a href="https://www.legit.ng/world/us/1732134-us-embassy-abuja-announces-visa-applicants-appointment-dates-changed/">Legit.ng</a>)</span></li>
@@ -158,13 +158,13 @@ section.open .kid,footer.open .kid{animation:up .6s cubic-bezier(.2,.7,.2,1) bot
 <h3 style="font-size:20px">Lagos consulate: appointment waits</h3>
 <div class="scroll"><table style="margin-top:8px">
 <thead><tr><th>Category</th><th style="text-align:right">Wait</th></tr></thead>
-<tbody>
+<tbody id="lgBody">
 <tr><td>Petition workers (H-1B, L, O, P, Q)</td><td style="text-align:right;white-space:nowrap"><b>&lt; 0.5 month</b></td></tr>
 <tr><td>Students (F, M, J)*</td><td style="text-align:right;white-space:nowrap">&lt; 0.5 month</td></tr>
 <tr><td>Visitors (B-1/B-2)*</td><td style="text-align:right;white-space:nowrap">1 month</td></tr>
 <tr><td>Crew and transit (C, D)</td><td style="text-align:right;white-space:nowrap">&lt; 0.5 month</td></tr>
 </tbody></table></div>
-<p style="font-size:13px;color:var(--mute);margin:8px 0 0">State Department data as of 21 Jul 2026, via <a href="https://visagrader.com/us-visa-appointment-wait-times/nigeria-nga">VisaGrader</a>, before Abuja's caseload moved over. *Suspended for Nigerians by the ban. A Dec 2026 guide puts real employment-interview waits at 6 to 10 weeks (<a href="https://blog.veripass.org/us-visa-stamping-in-nigeria-vs-third-country/">Veripass</a>). Excludes 221(g) processing.</p>
+<p id="lgNote" style="font-size:13px;color:var(--mute);margin:8px 0 0">State Department data as of 21 Jul 2026, via <a href="https://visagrader.com/us-visa-appointment-wait-times/nigeria-nga">VisaGrader</a>, before Abuja's caseload moved over. *Suspended for Nigerians by the ban. A Dec 2026 guide puts real employment-interview waits at 6 to 10 weeks (<a href="https://blog.veripass.org/us-visa-stamping-in-nigeria-vs-third-country/">Veripass</a>). Excludes 221(g) processing.</p>
 </div>
 <div class="panel">
 <h3 style="font-size:20px">Check live</h3>
@@ -236,7 +236,7 @@ section.open .kid,footer.open .kid{animation:up .6s cubic-bezier(.2,.7,.2,1) bot
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const board=[
+let board=[
 ["Immigrant visas (green card)","Suspended","red","Travel ban, since 1 Jan 2026"],
 ["B-1/B-2 visitor","Suspended","red","Travel ban, since 1 Jan 2026"],
 ["F, M, J student and exchange","Suspended","red","Travel ban, since 1 Jan 2026"],
@@ -245,7 +245,7 @@ const board=[
 ["$100,000 H-1B payment","Blocked","amb","Courts bar collection; new proclamation runs to Sep 2027"],
 ["$103,265 cap petition fee","Proposed","amb","DHS proposal of 25 Aug 2026, not final"],
 ["Where to apply","Lagos only","ink","Routine visa services left Abuja on 1 Aug 2026; H-1B needs an in-person interview"]];
-document.getElementById('board').innerHTML=board.map((b,i)=>`<div class="cell" style="--i:${i}"><b>${esc(b[0])}</b><span class="tag t-${b[2]}">${esc(b[1])}</span><small>${esc(b[3])}</small></div>`).join('');
+const drawBoard=()=>{document.getElementById('board').innerHTML=board.map((b,i)=>`<div class="cell" style="--i:${i}"><b>${esc(b[0])}</b><span class="tag t-${b[2]}">${esc(b[1])}</span><small>${esc(b[3])}</small></div>`).join('');};drawBoard();
 
 const L={fh:"https://www.fragomen.com/insights/worldwide-government-closures-and-immigration-processing-delays-during-the-holidays.html",fd:"https://www.fragomen.com/insights/202611.html",fu:"https://www.fragomen.com/insights/united-states-uscis-expands-and-clarifies-adjudication-policies-applied-to-foreign-nationals-from-travel-ban-countries.html",fo:"https://www.fragomen.com/insights/united-states-starting-december-15-state-department-will-expand-online-presence-review-to-h-1b-and-h-4-visa-applicants.html",jq:"https://jqklaw.com/nigerian-immigrants-2026-travel-ban-uscis-pause/",lf:"https://www.lawfirm4immigrants.com/h-1b-visa-overhaul-2026/",gs:"https://govtschemes.org/u-s-immigration-policy-changes-2026/",tp:"https://techpeza.com/us-visas-for-nigerians-fell-87-the-h-1b-fee-is-only-part-of-the-story/",ne:"https://www.nigerianeye.com/2026/08/us-proposes-103265-h-1b-visa-fee-for.html",nm:"https://nairametrics.com/2026/07/31/u-s-ends-routine-visa-processing-in-abuja-from-august-1/",ds:"https://ds160.ai/travel-ban-proclamation-10998",he:"https://www.highereddive.com/news/trump-expands-travel-bans-and-restrictions-to-39-countries/808185/",vp:"https://blog.veripass.org/us-visa-stamping-in-nigeria-vs-third-country/",lg:"https://www.legit.ng/world/us/1732134-us-embassy-abuja-announces-visa-applicants-appointment-dates-changed/",td:"https://www.thisdaylive.com/2026/09/01/us-embassy-selected-visa-classes-still-processed-in-abuja/",pp:"https://www.peopleandpolitics.net/2026/08/24/nigerians-others-to-pay-about-n140m-fee-for-us-h-1b-skilled-worker-visa-in-proposed-new-regulation/"};
 const news=[
@@ -317,26 +317,40 @@ return `<rect class="gb" style="--i:${i}" x="${x1}" y="${top}" width="${bw}" hei
 `<text x="${cx}" y="${top+h+20}" text-anchor="middle" class="b">${esc(W<420?d[3]:d[0])}</text><text x="${cx}" y="${top+h+38}" text-anchor="middle" class="r">−${p}%</text>`}).join('');};
 const roV=new ResizeObserver(drawV);roV.observe(vs);
 
-const watch=[["","open","Any announcement that routine visas resume in Abuja. None so far.",1],["2026-12-11","est","Next 180-day review of the travel ban list is due. Watch for Nigeria moving lists.",1],["","pend","Premium processing rule text to be published in the Federal Register."],["","pend","Final decision on the $103,265 cap-subject H-1B fee.",1],["2027-01-19","day","Comments close on the Labor Department PERM proposal."],["2027-03-01","month","FY2028 H-1B registration, the second year of wage-weighted selection (typical timing)."],["2027-09-21","day","Proclamation 11069 ($100k restriction) expires unless extended."]];
+let watch=[["","open","Any announcement that routine visas resume in Abuja. None so far.",1],["2026-12-11","est","Next 180-day review of the travel ban list is due. Watch for Nigeria moving lists.",1],["","pend","Premium processing rule text to be published in the Federal Register."],["","pend","Final decision on the $103,265 cap-subject H-1B fee.",1],["2027-01-19","day","Comments close on the Labor Department PERM proposal."],["2027-03-01","month","FY2028 H-1B registration, the second year of wage-weighted selection (typical timing)."],["2027-09-21","day","Proclamation 11069 ($100k restriction) expires unless extended."]];
 const today=new Date();today.setHours(0,0,0,0);
 const MO=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 const rank=w=>{if(!w[0])return w[3]?[0,1e6]:[3,w[1]==='open'?1:0];const [y,m,d]=w[0].split('-').map(Number);const n=Math.round((new Date(y,m-1,d)-today)/864e5);if(n<0)return [4,n];return [(n<=30||w[3])?0:1,n];};
-watch.sort((a,b)=>{const x=rank(a),y=rank(b);return x[0]-y[0]||x[1]-y[1];});
+const drawWatch=()=>{watch.sort((a,b)=>{const x=rank(a),y=rank(b);return x[0]-y[0]||x[1]-y[1];});
 document.getElementById('watch').innerHTML=watch.map(w=>{let mo,dy,cd,c,hot=false;
 if(!w[0]){mo=w[1]==='open'?'OPEN':'TBD';dy='?';cd=w[1]==='open'?'Watching':'Date not set';hot=!!w[3];c=hot?'var(--red)':'var(--amb)';}
 else{const [y,m,d]=w[0].split('-').map(Number);const t=new Date(y,m-1,d);const n=Math.round((t-today)/864e5);mo=MO[m-1]+' '+y;dy=w[1]==='month'?'?':String(d);
 if(w[1]==='month'){const mm=(y-today.getFullYear())*12+(m-1-today.getMonth());cd=mm<=0?'This month':'In about '+mm+' month'+(mm>1?'s':'');}
 else cd=n<0?'Passed':n===0?'Today':n===1?'Tomorrow':(w[1]==='est'?'About ':'In ')+n+' days';
 hot=(n>=0&&n<=30)||(!!w[3]&&n>=0);c=hot?'var(--red)':'var(--g)';}
-return `<li class="${hot?'hot':''}" style="--c:${c}"><div class="tile"><div class="mo">${esc(mo)}</div><div class="dy"${dy.length>2?' style="font-size:18px"':''}>${esc(dy)}</div></div><div><span class="cd">${esc(cd)}</span>${w[3]?'<span class="pri">Top priority</span>':''}<p>${esc(w[2])}</p></div></li>`;}).join('');
+return `<li class="${hot?'hot':''}" style="--c:${c}"><div class="tile"><div class="mo">${esc(mo)}</div><div class="dy"${dy.length>2?' style="font-size:18px"':''}>${esc(dy)}</div></div><div><span class="cd">${esc(cd)}</span>${w[3]?'<span class="pri">Top priority</span>':''}<p>${esc(w[2])}</p></div></li>`;}).join('');};drawWatch();
 
-const pulse=[["Fee confusion is the top theme","On Nairaland's H-1B sponsor thread, posters argue over whether the $100k fee applies and who it hits. Courts have blocked it; renewals were never covered.","Nairaland, Dec 2026","https://www.nairaland.com/post/140015358"],["Few first-hand H-1B approvals posted","Public threads mostly show questions, sponsor hunting and plans rather than reported Lagos H-1B issuances, matching the small numbers (about 40 a month).","Nairaland and TechPeza figures",L.tp],["Interview logistics dominate","Applicants report long Lagos slots and passports held after interviews. Expect 6 to 10 weeks for an employment interview, then 5 to 10 business days for the passport.","Veripass, Dec 2026",L.vp]];
-document.getElementById('pulse').innerHTML=pulse.map(p=>`<div class="panel"><h3 style="font-size:18px"><span class="k k-soc">Social</span>${esc(p[0])}</h3><p style="font-size:15px;margin:8px 0 6px">${esc(p[1])}</p><div style="font-size:13px;color:var(--mute)"><a href="${esc(p[3])}">${esc(p[2])}</a></div></div>`).join('');
+let pulse=[["Fee confusion is the top theme","On Nairaland's H-1B sponsor thread, posters argue over whether the $100k fee applies and who it hits. Courts have blocked it; renewals were never covered.","Nairaland, Dec 2026","https://www.nairaland.com/post/140015358"],["Few first-hand H-1B approvals posted","Public threads mostly show questions, sponsor hunting and plans rather than reported Lagos H-1B issuances, matching the small numbers (about 40 a month).","Nairaland and TechPeza figures",L.tp],["Interview logistics dominate","Applicants report long Lagos slots and passports held after interviews. Expect 6 to 10 weeks for an employment interview, then 5 to 10 business days for the passport.","Veripass, Dec 2026",L.vp]];
+const drawPulse=()=>{document.getElementById('pulse').innerHTML=pulse.map(p=>`<div class="panel"><h3 style="font-size:18px"><span class="k k-soc">Social</span>${esc(p[0])}</h3><p style="font-size:15px;margin:8px 0 6px">${esc(p[1])}</p><div style="font-size:13px;color:var(--mute)"><a href="${esc(p[3])}">${esc(p[2])}</a></div></div>`).join('');};drawPulse();
 const links=[["Reddit r/h1b: Lagos","https://www.reddit.com/r/h1b/search/?q=Lagos&sort=new&restrict_sr=1"],["Reddit: Nigeria H-1B stamping","https://www.reddit.com/search/?q=H1B%20stamping%20Nigeria&sort=new"],["X: H1B Lagos","https://x.com/search?q=H1B%20Lagos&f=live"],["X: visa approved Lagos","https://x.com/search?q=%22visa%20approved%22%20Lagos%20consulate&f=live"],["Nairaland: H1B","https://www.nairaland.com/search?q=h1b&board=0"],["Blind: H1B stamping","https://www.teamblind.com/search/H1bstamping"]];
 document.getElementById('links').innerHTML=links.map(l=>`<a href="${esc(l[1])}">${esc(l[0])}</a>`).join('');
 
 const ctab=[["Full ban (19 + Palestinian Authority documents)","All immigrant and nonimmigrant entry","Afghanistan, Burkina Faso, Burma, Chad, Republic of the Congo, Equatorial Guinea, Eritrea, Haiti, Iran, Laos, Libya, Mali, Niger, Sierra Leone, Somalia, South Sudan, Sudan, Syria, Yemen"],["Partial (20)","Immigrant visas and B-1/B-2, F, M, J; other visas, including H-1B, still issued with shorter validity. Turkmenistan: immigrant visas only.","Angola, Antigua and Barbuda, Benin, Burundi, Côte d'Ivoire, Cuba, Dominica, Gabon, The Gambia, Malawi, Mauritania, <span class=\"ng\">Nigeria</span>, Senegal, Tanzania, Togo, Tonga, Turkmenistan, Venezuela, Zambia, Zimbabwe"]];
 document.getElementById('ctab').innerHTML=ctab.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${r[2].split('<span').map((s,i)=>i?'<span'+s:esc(s)).join('')}</td></tr>`).join('');
+const CUR='https://raw.githubusercontent.com/ImaobongN/imaobongn.github.io/news-data/curated.json';
+const okUrl=u=>typeof u==='string'&&/^https:\/\//.test(u);
+const COL={red:1,grn:1,amb:1,ink:1};
+const loadCur=()=>fetch(CUR+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(c=>{if(!c)return;
+if(Array.isArray(c.board)&&c.board.length){board=c.board.filter(b=>Array.isArray(b)&&COL[b[2]]).map(b=>[String(b[0]),String(b[1]),b[2],String(b[3]||'')]);drawBoard();}
+if(Array.isArray(c.watch)&&c.watch.length){watch=c.watch.filter(w=>Array.isArray(w)&&(w[0]===''||/^\d{4}-\d{2}-\d{2}$/.test(w[0]))).map(w=>[w[0],['open','pend','est','day','month'].includes(w[1])?w[1]:'day',String(w[2]),w[3]?1:0]);drawWatch();}
+if(Array.isArray(c.pulse)&&c.pulse.length){pulse=c.pulse.filter(p=>Array.isArray(p)&&okUrl(p[3])).map(p=>[String(p[0]),String(p[1]),String(p[2]),p[3]]);drawPulse();}
+if(c.abuja&&Array.isArray(c.abuja.items)){const a=c.abuja;document.getElementById('abTag').innerHTML=`<span class="tag t-${COL[a.color]?a.color:'red'}">${esc(a.status||'')}</span>`;
+document.getElementById('abList').innerHTML=a.items.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}${okUrl(x[3])?` (<a href="${esc(x[3])}">${esc(x[2]||'source')}</a>)`:''}</span></li>`).join('');}
+if(c.lagos&&Array.isArray(c.lagos.rows)){document.getElementById('lgBody').innerHTML=c.lagos.rows.map(r=>`<tr><td>${esc(r[0])}</td><td style="text-align:right;white-space:nowrap">${r[2]?`<b>${esc(r[1])}</b>`:esc(r[1])}</td></tr>`).join('');
+if(c.lagos.note)document.getElementById('lgNote').innerHTML=esc(c.lagos.note)+(okUrl(c.lagos.noteUrl)?` (<a href="${esc(c.lagos.noteUrl)}">source</a>)`:'');}
+}).catch(()=>{});
+loadCur();setInterval(loadCur,15*60*1000);
+
 const secs=[...document.querySelectorAll('main>section,footer')];
 const KIDS='h2,.sub,.cols3>*,aside>*,.cal li,#pulse>*,.links a,#ctab tr,.filters,.seg,.wire,.more,.wrap';
 secs.forEach(sec=>{const k=[...sec.querySelectorAll(KIDS)].filter(e=>!e.matches('.wrap')||sec.tagName==='FOOTER');k.forEach((e,i)=>{e.classList.add('kid');e.style.setProperty('--i',Math.min(i,10));});});
