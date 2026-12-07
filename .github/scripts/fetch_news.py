@@ -26,6 +26,13 @@ FEEDS = [
 
 # Must mention at least one of these to be kept.
 RELEVANT = re.compile(r"h-?1b|travel ban|proclamation|visa|uscis|consulate|embassy|immigra", re.I)
+# ...and must be about the United States.
+US = re.compile(r"h-?1b|uscis|\bu\.?s\.?\b|\busa\b|united states|america|state department|white house|trump|"
+                r"proclamation|travel ban|dhs|homeland security|green card|\bperm\b|\bopt\b", re.I)
+OTHER = re.compile(r"\b(uk|britain|canada|china|turkey|ireland|saudi|schengen|germany|german|korea|dubai|uae|"
+                   r"australia|france|italy|spain|netherlands|qatar|japan|india's)\b", re.I)
+def relevant(title):
+    return bool(RELEVANT.search(title) and US.search(title) and not (OTHER.search(title) and not re.search(r"h-?1b|\bu\.?s\.?\b|united states", title, re.I)))
 TOPIC = [
     ("con", re.compile(r"abuja|lagos|consulate|embassy|appointment|interview|wait time", re.I)),
     ("ban", re.compile(r"travel ban|proclamation|39 countries|restricted countr|entry ban", re.I)),
@@ -67,7 +74,7 @@ def parse(xml_bytes):
             d = parsedate_to_datetime(text(it, "pubDate")).astimezone(timezone.utc).date().isoformat()
         except Exception:
             continue
-        if d < MIN_DATE or not RELEVANT.search(title):
+        if d < MIN_DATE or not relevant(title):
             continue
         summary = clean(text(it, "description"))
         if summary.startswith(title[:40]) or len(summary) < 40:
@@ -86,6 +93,9 @@ def main():
     if os.path.exists(OUT):
         try:
             old = json.load(open(OUT)).get("items", [])
+            before = len(old)
+            old = [i for i in old if relevant(i.get("title", ""))]
+            pruned = before - len(old)
         except Exception:
             old = []
     seen = {norm(i["title"]) for i in old}
@@ -99,7 +109,7 @@ def main():
                     new.append(item)
         except Exception as e:
             print("feed failed:", f, e, file=sys.stderr)
-    if not new and os.path.exists(OUT):
+    if not new and not locals().get("pruned") and os.path.exists(OUT):
         print("0 new; leaving feed unchanged")
         return
     items = sorted(old + new, key=lambda i: i["date"], reverse=True)[:KEEP]
